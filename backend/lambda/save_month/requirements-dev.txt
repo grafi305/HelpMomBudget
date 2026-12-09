@@ -1,3 +1,4 @@
-# Only needed on your computer to run the tests. The Lambda itself has no
-# extra dependencies: boto3 is already built into the AWS Python runtime.
+# Only needed on your computer to run the tests. Nothing here is uploaded:
+# boto3 is already built into the AWS Lambda Python runtime.
 pytest==8.4.2
+boto3==1.40.40

@@ -15,22 +15,23 @@ import os
 import re
 from datetime import datetime, timezone
 
+import boto3  # included in the Lambda Python runtime
+
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
 MONTH_PATTERN = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")  # "2026-12"
 MAX_TOTAL_CENTS = 10_000_000_000  # $100 million: anything bigger is a bug
 
-_table = None
+# Create the DynamoDB client once, outside the handler (AWS best practice).
+# This runs during Lambda's "init" phase, which gets extra CPU and doesn't
+# count against the timeout, and the client is reused by every request
+# this Lambda instance serves. TABLE_NAME isn't set in local unit tests,
+# which swap in a fake table instead.
+_table = boto3.resource("dynamodb").Table(os.environ["TABLE_NAME"]) if "TABLE_NAME" in os.environ else None
 
 
 def get_table():
-    """Create the DynamoDB table client once and reuse it across invocations."""
-    global _table
-    if _table is None:
-        import boto3  # included in the Lambda Python runtime
-
-        _table = boto3.resource("dynamodb").Table(os.environ["TABLE_NAME"])
     return _table
 
 

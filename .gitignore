@@ -25,3 +25,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
+
+# Terraform build output (Lambda zips)
+backend/terraform/build/
+
+# Output files from manual "aws lambda invoke" tests
+response.json
