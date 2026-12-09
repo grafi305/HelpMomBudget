@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Template for the app's backend settings.
+  Copy this file into the HelpMomBudget/ folder, rename it BackendConfig.plist,
+  and fill in the values from the backend/terraform folder:
+    terraform output -raw api_url
+    terraform output -raw api_key
+  BackendConfig.plist is git-ignored, so the key never reaches GitHub.
+-->
+<plist version="1.0">
+<dict>
+	<key>APIBaseURL</key>
+	<string>PASTE_API_URL_HERE</string>
+	<key>APIKey</key>
+	<string>PASTE_API_KEY_HERE</string>
+</dict>
+</plist>

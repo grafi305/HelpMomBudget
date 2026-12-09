@@ -11,15 +11,23 @@ final class CurrentMonthTotal {
     var totalCents: Int
     /// The most recent amount added, so a typo can be undone once.
     var lastAddedCents: Int?
+    /// True when the running total changed and the backend hasn't confirmed it yet.
+    var needsSync: Bool = false
 
     init(monthKey: MonthKey, totalCents: Int = 0) {
         self.year = monthKey.year
         self.month = monthKey.month
         self.totalCents = totalCents
         self.lastAddedCents = nil
+        self.needsSync = false
     }
 
     var monthKey: MonthKey { MonthKey(year: year, month: month) }
+
+    /// What gets sent to the backend for the month in progress.
+    var payload: MonthlyTotalPayload {
+        MonthlyTotalPayload(month: monthKey.id, year: year, monthNumber: month, totalCents: totalCents)
+    }
 }
 
 /// The final total of a finished month. Kept locally for the history screen,
