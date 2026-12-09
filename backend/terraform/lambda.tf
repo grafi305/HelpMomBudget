@@ -11,6 +11,10 @@ data "archive_file" "save_month" {
   type        = "zip"
   source_file = "${path.module}/../lambda/save_month/app.py"
   output_path = "${path.module}/build/save_month.zip"
+
+  # Same file permissions in the zip on every OS, so Windows, macOS and the
+  # CI runner all produce an identical zip and nobody redeploys needlessly.
+  output_file_mode = "0644"
 }
 
 resource "aws_lambda_function" "save_month" {
