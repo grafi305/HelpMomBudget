@@ -11,9 +11,13 @@
 #                environment (main)    and nothing else
 
 variable "github_repository" {
-  description = "GitHub repository allowed to deploy, as owner/name."
+  description = "GitHub repository allowed to deploy, in GitHub's immutable OIDC form: owner@owner-id/repo@repo-id."
   type        = string
-  default     = "grafi305/HelpMomBudget"
+  # Repos created after July 2026 put numeric IDs in the token's subject.
+  # The IDs never change, so a deleted-and-recreated repo (or someone who
+  # later takes the same name) can't reuse this trust. Look them up with:
+  #   https://api.github.com/repos/grafi305/HelpMomBudget  ("owner.id", "id")
+  default = "grafi305@68798737/HelpMomBudget@1482820238"
 }
 
 locals {
