@@ -12,3 +12,25 @@ xcuserdata/
 
 # macOS
 .DS_Store
+
+# Terraform (commit .terraform.lock.hcl, never state)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Terraform build output (Lambda zips)
+backend/terraform/build/
+
+# Output files from manual "aws lambda invoke" tests
+response.json
+
+# App backend settings (API URL and key). Template: BackendConfig.example.plist
+HelpMomBudget/BackendConfig.plist

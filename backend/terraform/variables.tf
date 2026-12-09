@@ -1,0 +1,11 @@
+variable "region" {
+  description = "AWS region to deploy into."
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "environment" {
+  description = "Deployment environment name, used in resource names and tags."
+  type        = string
+  default     = "dev"
+}

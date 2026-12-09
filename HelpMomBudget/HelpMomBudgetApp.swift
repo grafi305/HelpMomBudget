@@ -14,9 +14,17 @@ struct HelpMomBudgetApp: App {
             fatalError("Could not open the local database: \(error)")
         }
         self.container = container
-        // Swap PlaceholderBudgetAPI for HTTPBudgetAPI(baseURL:) once a backend exists.
-        _store = State(initialValue: BudgetStore(context: container.mainContext,
-                                                 api: PlaceholderBudgetAPI()))
+
+        // Use the real AWS backend when BackendConfig.plist is present,
+        // otherwise the placeholder that only logs.
+        let api: BudgetAPIService
+        if let config = BackendConfig.load() {
+            api = HTTPBudgetAPI(baseURL: config.baseURL, apiKey: config.apiKey)
+        } else {
+            print("[HelpMomBudget] BackendConfig.plist not found: using PlaceholderBudgetAPI")
+            api = PlaceholderBudgetAPI()
+        }
+        _store = State(initialValue: BudgetStore(context: container.mainContext, api: api))
     }
 
     var body: some Scene {
